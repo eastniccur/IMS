@@ -10,23 +10,23 @@
         <tbody>
             <tr>
                 <th>Category ID</th>
-                <td>{{ $category['id'] }}</td>
+                <td>{{ $category->id }}</td>
             </tr>
 
             <tr>
                 <th>Category Name</th>
-                <td>{{ $category['name'] }}</td>
+                <td>{{ $category->name }}</td>
             </tr>
 
             <tr>
                 <th>Description</th>
-                <td>{{ $category['description'] }}</td>
+                <td>{{ $category->description }}</td>
             </tr>
 
             <tr>
                 <th>Status</th>
                 <td>
-                    @if ($category['is_active'])
+                    @if ($category->is_active)
                         Active
                     @else
                         Inactive
@@ -38,7 +38,7 @@
 
     <br>
 
-    <a href="{{ route('categories.edit', ['id' => $category['id']]) }}">
+    <a href="{{ route('categories.edit', ['id' => $category->id ]) }}">
         Edit Category
     </a>
 
