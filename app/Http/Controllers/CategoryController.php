@@ -1,27 +1,28 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Http\Request;
+
 use App\Models\Category;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class CategoryController extends Controller
 {
-    // index
+    // Display all categories
     public function index()
     {
-        // retrieving data from db using ::all()
         $categories = Category::all();
+
         return view('categories.index', compact('categories'));
     }
 
-    // create
+    // Display creation form
     public function create()
     {
         return view('categories.create');
     }
 
-    // store
+    // Store a new category
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -33,33 +34,27 @@ class CategoryController extends Controller
         Category::create($validated);
 
         return redirect()
-        ->route('categories.index')
-        ->with('success', 'Category created successfuly');
-
+            ->route('categories.index')
+            ->with('success', 'Category created successfully.');
     }
 
-    // show
-    public function show($id)
+    // Display an individual category
+    // route model binding
+    public function show(Category $category)
     {
-        // using find0rFail() to search and display an error if missing
-        $category = Category::findOrFail($id);
-
         return view('categories.show', compact('category'));
     }
 
-    // edit
-    public function edit($id)
+    // Display editing form
+    public function edit(Category $category)
     {
-        $category = Category::findOrFail($id);
-
         return view('categories.edit', compact('category'));
     }
 
-    // update
-    public function update(Request $request, $id)
+    // Update an existing category
+    // route model binding
+    public function update(Request $request, Category $category)
     {
-        $category = Category::findOrFail($id);
-
         $validated = $request->validate([
             'name' => [
                 'required',
@@ -80,11 +75,9 @@ class CategoryController extends Controller
             ->with('success', 'Category updated successfully.');
     }
 
-    // Delete 
-    public function destroy($id)
+    // Delete an existing category
+    public function destroy(Category $category)
     {
-        $category = Category::findOrFail($id);
-
         $category->delete();
 
         return redirect()
@@ -92,4 +85,3 @@ class CategoryController extends Controller
             ->with('success', 'Category deleted successfully.');
     }
 }
-

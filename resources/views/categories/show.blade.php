@@ -8,6 +8,7 @@
 
     <table>
         <tbody>
+
             <tr>
                 <th>Category ID</th>
                 <td>{{ $category->id }}</td>
@@ -20,25 +21,34 @@
 
             <tr>
                 <th>Description</th>
-                <td>{{ $category->description }}</td>
+                <td>
+                    {{ $category->description ?? 'No description' }}
+                </td>
             </tr>
 
             <tr>
                 <th>Status</th>
                 <td>
-                    @if ($category->is_active)
-                        Active
-                    @else
-                        Inactive
-                    @endif
+                    {{ $category->is_active ? 'Active' : 'Inactive' }}
                 </td>
             </tr>
+
+            <tr>
+                <th>Created At</th>
+                <td>{{ $category->created_at }}</td>
+            </tr>
+
+            <tr>
+                <th>Updated At</th>
+                <td>{{ $category->updated_at }}</td>
+            </tr>
+
         </tbody>
     </table>
 
     <br>
 
-    <a href="{{ route('categories.edit', ['id' => $category->id ]) }}">
+    <a href="{{ route('categories.edit', $category) }}">
         Edit Category
     </a>
 

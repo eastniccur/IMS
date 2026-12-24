@@ -8,8 +8,8 @@
 
     <p>Update the existing category information.</p>
 
-    <form action="{{ route('categories.update', ['id' => $category->id]) }}"
-          method="POST">
+    <form action="{{ route('categories.update', $category) }}"
+      method="POST">
 
         @csrf
         @method('PUT')
