@@ -8,34 +8,69 @@
 
     <table>
         <tbody>
+
             <tr>
                 <th>Product ID</th>
-                <td>{{ $product['id'] }}</td>
+                <td>{{ $product->id }}</td>
             </tr>
 
             <tr>
                 <th>Product Name</th>
-                <td>{{ $product['name'] }}</td>
+                <td>{{ $product->name }}</td>
+            </tr>
+
+            <tr>
+                <th>SKU</th>
+                <td>{{ $product->sku }}</td>
             </tr>
 
             <tr>
                 <th>Category</th>
-                <td>{{ $product['category'] }}</td>
+                <td>{{ $product->subcategory->category->name }}</td>
             </tr>
 
             <tr>
-                <th>Price</th>
-                <td>KSh {{ number_format($product['price']) }}</td>
+                <th>Subcategory</th>
+                <td>{{ $product->subcategory->name }}</td>
             </tr>
 
             <tr>
-                <th>Available Quantity</th>
-                <td>{{ $product['quantity'] }}</td>
+                <th>Description</th>
+                <td>{{ $product->description ?? 'No description' }}</td>
             </tr>
+
+            <tr>
+                <th>Buying Price</th>
+                <td>KSh {{ number_format($product->buying_price, 2) }}</td>
+            </tr>
+
+            <tr>
+                <th>Selling Price</th>
+                <td>KSh {{ number_format($product->selling_price, 2) }}</td>
+            </tr>
+
+            <tr>
+                <th>Status</th>
+                <td>
+                    {{ $product->is_active ? 'Active' : 'Inactive' }}
+                </td>
+            </tr>
+
+            <tr>
+                <th>Created At</th>
+                <td>{{ $product->created_at }}</td>
+            </tr>
+
         </tbody>
     </table>
 
     <br>
+
+    <a href="{{ route('products.edit', $product) }}">
+        Edit Product
+    </a>
+
+    |
 
     <a href="{{ route('products.index') }}">
         Back to Products
