@@ -22,7 +22,12 @@
             |
             <a href="{{ route('categories.create') }}">Add Category</a>
             |
+            <a href="{{ route('subcategories.index') }}">Subcategories</a>
+            |
+            <a href="{{ route('subcategories.create') }}">Add Subcategory</a>
+            |
             <a href="{{ route('products.index') }}">Products</a>
+            
         </nav>
     </header>
 

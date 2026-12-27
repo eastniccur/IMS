@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SubcategoryController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -18,10 +19,10 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
 Route::resource('categories', CategoryController::class)
     ->whereNumber('category');
 
-// Product routes
-Route::get('/products', [ProductController::class, 'index'])
-    ->name('products.index');
+// subCategory routes
+Route::resource('subcategories', SubcategoryController::class)
+    ->whereNumber('subcategory');
 
-Route::get('/products/{id}', [ProductController::class, 'show'])
-    ->whereNumber('id')
-    ->name('products.show');
+// Product routes
+Route::resource('products', ProductController::class)
+    ->whereNumber('product');

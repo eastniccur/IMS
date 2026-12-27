@@ -78,6 +78,16 @@ class CategoryController extends Controller
     // Delete an existing category
     public function destroy(Category $category)
     {
+        if ($category->subcategories()->exists()) {
+
+        return redirect()
+            ->route('categories.index')
+            ->with(
+                'error',
+                'Cannot delete a category containing subcategories.'
+            );
+        }
+        
         $category->delete();
 
         return redirect()
