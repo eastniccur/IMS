@@ -5,10 +5,26 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SubcategoryController;
+use App\Http\Controllers\TwoFactorController;
+
+use App\Http\Middleware\EnsureTwoFactorEnabled;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return redirect()->route('dashboard.index');
+    });
+// 2FA set up
+Route::middleware(['auth', 'password.confirm'])->group(function () {
+    Route::get('/two-factor/setup', [
+        TwoFactorController::class,
+        'setup'
+    ])->name('two-factor.setup');
+
+    });
+
+
+
+    // protection grouping for all routes.
+Route::middleware(['auth', EnsureTwoFactorEnabled::class])->group(function () {
 
 // Dashboard
 Route::get('/dashboard', [DashboardController::class, 'index'])
@@ -26,3 +42,5 @@ Route::resource('subcategories', SubcategoryController::class)
 // Product routes
 Route::resource('products', ProductController::class)
     ->whereNumber('product');
+
+});
