@@ -132,6 +132,36 @@
 <br>
 
 <div>
+
+    <label for="quantity">
+        Product Quantity
+    </label>
+
+    <br>
+
+    <input
+        type="number"
+        name="quantity"
+        id="quantity"
+        min="0"
+        step="1"
+        value="{{ old('quantity', $product->quantity ?? 0) }}"
+        required
+    >
+
+    @error('quantity')
+
+        <p style="color: red;">
+            {{ $message }}
+        </p>
+
+    @enderror
+
+</div>
+
+<br>
+
+<div>
     <label for="is_active">Status</label>
 
     <select name="is_active" id="is_active">

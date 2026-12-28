@@ -23,6 +23,8 @@
                 <th>Subcategory</th>
                 <th>Buying Price</th>
                 <th>Selling Price</th>
+                <th>Quantity</th>
+                <th>Stock Status</th>
                 <th>Status</th>
                 <th>Actions</th>
             </tr>
@@ -54,6 +56,22 @@
                         KSh {{ number_format($product->selling_price, 2) }}
                     </td>
 
+                    <td>
+                        {{ $product->quantity }}
+                    </td>
+
+                    <td>
+                        @if ($product->quantity > 0)
+                            <strong style="color: green;">
+                                In Stock
+                            </strong>
+                        @else
+                            <strong style="color: red;">
+                                Out of Stock
+                            </strong>
+                        @endif
+                    </td>
+                    
                     <td>
                         @if ($product->is_active)
                             <span style="color: green;">Active</span>
