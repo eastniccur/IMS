@@ -49,6 +49,23 @@
                 <td>KSh {{ number_format($product->selling_price, 2) }}</td>
             </tr>
 
+            <p>
+                <strong>Available Quantity</strong>
+                {{ $product->quantity }}
+            </p>
+            <p>
+                <strong>Stock Status</strong>
+                @if ($product->quantity > 0)
+                    <span style="color: green;">
+                        In Stock
+                    </span>
+                @else
+                    <span style="color: red;">
+                        Out of Stock
+                    </span>
+                @endif
+            </p>
+            
             <tr>
                 <th>Status</th>
                 <td>

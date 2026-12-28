@@ -14,6 +14,7 @@ class Product extends Model
         'description',
         'buying_price',
         'selling_price',
+        'quantity',
         'is_active',
     ];
 
@@ -22,6 +23,7 @@ class Product extends Model
         return [
             'buying_price' => 'decimal:2',
             'selling_price' => 'decimal:2',
+            'quantity' => 'integer',
             'is_active' => 'boolean',
         ];
     }

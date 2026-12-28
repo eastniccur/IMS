@@ -44,6 +44,8 @@ class ProductController extends Controller
             'buying_price' => 'required|numeric|decimal:0,2|min:0|max:9999999999.99',
 
             'selling_price' => 'required|numeric|decimal:0,2|min:0|max:9999999999.99',
+            'quantity' => 'required|integer|min:0|max:4294967295',
+
 
             'is_active' => 'required|boolean',
         ]);
@@ -93,6 +95,9 @@ class ProductController extends Controller
             'buying_price' => 'required|numeric|decimal:0,2|min:0|max:9999999999.99',
 
             'selling_price' => 'required|numeric|decimal:0,2|min:0|max:9999999999.99',
+
+            'quantity' => 'required|integer|min:0|max:4294967295',
+
 
             'is_active' => 'required|boolean',
         ]);
