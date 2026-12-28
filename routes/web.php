@@ -6,8 +6,9 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SubcategoryController;
 use App\Http\Controllers\TwoFactorController;
-
 use App\Http\Middleware\EnsureTwoFactorEnabled;
+use App\Http\Controllers\UserController;
+
 
 Route::get('/', function () {
     return redirect()->route('dashboard.index');
@@ -104,3 +105,30 @@ Route::resource('products', ProductController::class)
     ->whereNumber('product');
 
 });
+
+// User Management
+
+Route::resource('users', UserController::class)
+
+    ->only([
+        'index',
+        'create',
+        'store',
+        'edit',
+        'update',
+    ])
+
+    ->middlewareFor(
+        'index',
+        'can:view users'
+    )
+
+    ->middlewareFor(
+        ['create', 'store'],
+        ['can:create users', 'can:manage roles', 'password.confirm']
+    )
+
+    ->middlewareFor(
+        ['edit', 'update'],
+        ['can:edit users', 'can:manage roles', 'password.confirm']
+    );
