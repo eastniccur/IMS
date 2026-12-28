@@ -8,9 +8,11 @@
 
     <p>View and manage all available categories.</p>
 
+    @can('create categories')
     <a href="{{ route('categories.create') }}">
         Add Category
     </a>
+    @endcan
 
     <br><br>
 
@@ -47,15 +49,21 @@
                     </td>
 
                     <td>
+                        @can('view categories')
                         <a href="{{ route('categories.show', $category) }}">
                             View
                         </a>
+                        @endcan
+
                         |
+                        @can('edit categories')
                         <a href="{{ route('categories.edit', $category) }}">
                             Edit
                         </a>
+                        @endcan
 
                         |
+                        @can('delete categories')
                         <form
                             action="{{ route('categories.destroy', $category) }}"
                             method="POST"
@@ -69,6 +77,7 @@
                                 Delete
                             </button>
                         </form>
+                        @endcan
 
                     </td>
                 </tr>

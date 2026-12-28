@@ -28,19 +28,79 @@ Route::middleware(['auth', EnsureTwoFactorEnabled::class])->group(function () {
 
 // Dashboard
 Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware('can:view dashboard')
     ->name('dashboard.index');
 
 // Category routes
 // resource routing
 Route::resource('categories', CategoryController::class)
+    ->middlewareFor(
+        ['index', 'show'],
+        'can:view categories'
+        )
+
+    ->middlewareFor(
+        ['create', 'store'],
+        'can:create categories'
+
+        )
+
+    ->middlewareFor(
+        ['edit', 'update'],
+        'can:edit categories'
+        )
+
+    ->middlewareFor(
+        'destroy',
+        'can:delete categories'
+        )
     ->whereNumber('category');
 
 // subCategory routes
 Route::resource('subcategories', SubcategoryController::class)
+    ->middlewareFor(
+        ['index', 'show'],
+        'can:view subcategories'
+        )
+    ->middlewareFor(
+        ['create', 'store'],
+        'can:create subcategories'
+        )
+
+        
+
+    ->middlewareFor(
+        ['edit', 'update'],
+        'can:edit subcategories'
+        )
+
+    ->middlewareFor(
+        'destroy',
+        'can:delete subcategories'
+        )
     ->whereNumber('subcategory');
 
 // Product routes
 Route::resource('products', ProductController::class)
+    ->middlewareFor(
+        ['index', 'show'],
+        'can:view products'
+        )
+
+    ->middlewareFor(
+        ['create', 'store'],
+        'can:create products'
+        )
+
+    ->middlewareFor(
+        ['edit', 'update'],
+        'can:edit products'
+        )
+
+    ->middlewareFor(
+        'destroy',
+         'can:delete products'
+        )
     ->whereNumber('product');
 
 });

@@ -47,10 +47,11 @@
     </table>
 
     <br>
-
+    @can('edit categories')
     <a href="{{ route('categories.edit', $category) }}">
         Edit Category
     </a>
+    @endcan
 
     |
 

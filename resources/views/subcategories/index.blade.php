@@ -6,9 +6,11 @@
 
     <h2>Subcategory Management</h2>
 
+    @can('create subcategories')
     <a href="{{ route('subcategories.create') }}">
         Add Subcategory
     </a>
+    @endcan
 
     <br><br>
 
@@ -51,18 +53,21 @@
                     </td>
 
                     <td>
+                        @can('view  subcategories')
                         <a href="{{ route('subcategories.show', $subcategory) }}">
                             View
                         </a>
+                        @endcan
 
                         |
-
+                        @can('edit subcategories')
                         <a href="{{ route('subcategories.edit', $subcategory) }}">
                             Edit
                         </a>
+                        @endcan
 
                         |
-
+                        @can('delete subcategories')
                         <form
                             action="{{ route('subcategories.destroy', $subcategory) }}"
                             method="POST"
@@ -76,6 +81,8 @@
                                 Delete
                             </button>
                         </form>
+                        @endcan
+                        
                     </td>
                 </tr>
 

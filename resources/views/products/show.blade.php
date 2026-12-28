@@ -65,10 +65,11 @@
     </table>
 
     <br>
-
+    @can('edit products')
     <a href="{{ route('products.edit', $product) }}">
         Edit Product
     </a>
+    @endcan
 
     |
 

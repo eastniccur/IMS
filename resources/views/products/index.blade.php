@@ -5,10 +5,11 @@
 @section('content')
 
     <h2>Product Management</h2>
-
+    @can('create products')
     <a href="{{ route('products.create') }}">
         Add Product
     </a>
+    @endcan
 
     <br><br>
 
@@ -62,18 +63,21 @@
                     </td>
 
                     <td>
+                        @can('view products')
                         <a href="{{ route('products.show', $product) }}">
                             View
                         </a>
+                        @endcan
 
                         |
-
+                        @can('edit products')
                         <a href="{{ route('products.edit', $product) }}">
                             Edit
                         </a>
-
+                        @endcan
                         |
 
+                        @can('delete products')
                         <form
                             action="{{ route('products.destroy', $product) }}"
                             method="POST"
@@ -87,6 +91,8 @@
                                 Delete
                             </button>
                         </form>
+                        @endcan
+                        
                     </td>
                 </tr>
 
