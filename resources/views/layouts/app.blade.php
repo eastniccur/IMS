@@ -19,58 +19,54 @@
         <h1>Inventory Management System</h1>
 
         @auth
+        <p> Welcome, {{ auth()->user()->name }}</p>
 
-            <p>
-                Welcome, {{ auth()->user()->name }}
-            </p>
-
-            <nav>
-
+        <p>Role: {{ auth()->user()->getRoleNames()->join(', ') }} </p>
+        
+        <nav>
+            @can('view dashboard')
                 <a href="{{ route('dashboard.index') }}">
                     Dashboard
                 </a>
+            @endcan
 
+            @can('view categories')
                 |
-
                 <a href="{{ route('categories.index') }}">
                     Categories
                 </a>
+            @endcan
 
+            @can('view subcategories')
                 |
-
                 <a href="{{ route('subcategories.index') }}">
                     Subcategories
                 </a>
+            @endcan
 
+            @can('view products')
                 |
-
                 <a href="{{ route('products.index') }}">
                     Products
                 </a>
+            @endcan
+            |
 
-                |
-                <a href="{{ route('two-factor.setup') }}">
-                    Security Settings
-                </a>
-
-                |
-
-                <form
-                    action="{{ route('logout') }}"
-                    method="POST"
-                    style="display: inline;"
-                >
-                    @csrf
-
-                    <button type="submit">
-                        Logout
-                    </button>
-
-                </form>
-
-                
-
-            </nav>
+            <a href="{{ route('two-factor.setup') }}">
+                Security Settings
+            </a>
+            |
+            <form
+                action="{{ route('logout') }}"
+                method="POST"
+                style="display: inline;"
+            >
+                @csrf
+                <button type="submit">
+                    Logout
+                </button>
+            </form>
+        </nav>
 
         @endauth
 
