@@ -50,6 +50,13 @@
                     Products
                 </a>
             @endcan
+
+            @can('view users')
+                |
+                <a href="{{ route('users.index') }}">
+                    User Management
+                </a>
+            @endcan
             |
 
             <a href="{{ route('two-factor.setup') }}">
