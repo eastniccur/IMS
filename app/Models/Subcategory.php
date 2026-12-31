@@ -21,7 +21,7 @@ class Subcategory extends Model
             'is_active' => 'boolean',
         ];
     }
-
+// Each subcategory belongsto a certain category
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);

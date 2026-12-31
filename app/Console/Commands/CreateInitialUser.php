@@ -56,12 +56,12 @@ class CreateInitialUser extends Command
             return self::FAILURE;
         }
 
-        User::create([
+        $user = User::create([
             'name' => $name,
             'email' => $email,
             'password' => $password,
         ]);
-
+        $user->assignRole('Administrator');
         $this->info('User created successfully.');
 
         return self::SUCCESS;
