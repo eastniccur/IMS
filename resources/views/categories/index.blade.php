@@ -49,7 +49,7 @@
                     </td>
 
                     <td>
-                        <!-- @can is used to check user eligibility -->
+                        {{--@can is used to check user eligibility--}}
                         @can('view categories')
                         <a href="{{ route('categories.show', $category) }}">
                             View
