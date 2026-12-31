@@ -26,7 +26,7 @@ Route::middleware(['auth', 'password.confirm'])->group(function () {
 
     // protection grouping for all routes.
 Route::middleware(['auth', EnsureTwoFactorEnabled::class])->group(function () {
-
+// The routes can only be viewed only when user is logged in, has 2FA and is eligible to do the action.
 // Dashboard
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('can:view dashboard')
@@ -104,7 +104,7 @@ Route::resource('products', ProductController::class)
         )
     ->whereNumber('product');
 
-});
+
 
 // User Management
 
@@ -132,3 +132,5 @@ Route::resource('users', UserController::class)
         ['edit', 'update'],
         ['can:edit users', 'can:manage roles', 'password.confirm']
     );
+
+});
