@@ -14,6 +14,7 @@ trait PasswordValidationRules
      */
     protected function passwordRules(): array
     {
-        return ['required', 'string', Password::default(), 'confirmed'];
+        // At least 12 characters, same as when a user is created
+        return ['required', 'string', Password::min(12), 'confirmed'];
     }
 }

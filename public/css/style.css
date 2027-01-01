@@ -1,0 +1,271 @@
+/*
+|--------------------------------------------------------------------------
+| Main stylesheet
+|--------------------------------------------------------------------------
+| Plain CSS used by every page. It is loaded directly in the two layouts
+| (layouts/app and layouts/guest), so no build step is needed.
+*/
+
+/* ---------- Colours: change these to re-brand the whole system ---------- */
+:root {
+    --primary: #1d4ed8;
+    --danger: #b91c1c;
+    --success: #15803d;
+    --warning: #b45309;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #d1d5db;
+    --background: #f3f4f6;
+}
+
+/* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--background);
+}
+
+a {
+    color: var(--primary);
+}
+
+h2 {
+    margin-top: 0;
+}
+
+/* ---------- Header and navigation ---------- */
+.header {
+    padding: 16px 24px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.header p {
+    margin: 4px 0 12px;
+    color: var(--muted);
+}
+
+/* Links sit in a row and wrap on small screens */
+.nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 20px;
+}
+
+.nav a {
+    text-decoration: none;
+}
+
+/* The page the user is currently on */
+.nav a.active {
+    font-weight: bold;
+    border-bottom: 2px solid var(--primary);
+}
+
+/* ---------- Page content ---------- */
+.container {
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+/* Narrow box for login and security pages */
+.container-small {
+    max-width: 480px;
+}
+
+.footer {
+    padding: 16px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ---------- Messages ---------- */
+.alert {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border: 1px solid;
+    border-radius: 4px;
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.alert-success {
+    color: var(--success);
+    background: #f0fdf4;
+}
+
+.alert-error {
+    color: var(--danger);
+    background: #fef2f2;
+}
+
+.alert-warning {
+    color: var(--warning);
+    background: #fffbeb;
+}
+
+/* Validation message under a form field */
+.error-text {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--danger);
+}
+
+/* ---------- Status labels (Active, Out of Stock, ...) ---------- */
+.text-success {
+    font-weight: bold;
+    color: var(--success);
+}
+
+.text-danger {
+    font-weight: bold;
+    color: var(--danger);
+}
+
+.text-warning {
+    font-weight: bold;
+    color: var(--warning);
+}
+
+/* ---------- Tables ---------- */
+/* Lets wide tables scroll sideways on small screens */
+.table-wrap {
+    margin: 16px 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+thead th {
+    white-space: nowrap;
+    background: var(--background);
+}
+
+/* Keeps View / Edit / Delete on one line */
+.actions {
+    white-space: nowrap;
+}
+
+.actions a {
+    margin-right: 10px;
+}
+
+/* ---------- Buttons ---------- */
+button,
+.button {
+    display: inline-block;
+    padding: 8px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    text-decoration: none;
+    color: #ffffff;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+    opacity: 0.9;
+}
+
+.button-secondary {
+    color: var(--text);
+    background: #ffffff;
+    border-color: var(--border);
+}
+
+/* Small button used inside table rows */
+.button-danger {
+    padding: 4px 10px;
+    font-size: 14px;
+    background: var(--danger);
+    border-color: var(--danger);
+}
+
+/* ---------- Forms ---------- */
+.form {
+    max-width: 480px;
+}
+
+/* One label + input */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+/* Small forms that only hold a button (Delete, Logout) */
+.inline-form {
+    display: inline;
+}
+
+/* ---------- Dashboard summary boxes ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.card {
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.card p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.card strong {
+    font-size: 26px;
+}

@@ -1,6 +1,6 @@
-<div>
+{{-- Shared fields, used by both the create and edit pages. --}}
+<div class="form-group">
     <label for="name">Full Name</label>
-    <br>
 
     <input
         type="text"
@@ -11,15 +11,12 @@
     >
 
     @error('name')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
-<div>
+<div class="form-group">
     <label for="email">Email Address</label>
-    <br>
 
     <input
         type="email"
@@ -30,17 +27,14 @@
     >
 
     @error('email')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
 @if (!isset($user))
 
-    <div>
+    <div class="form-group">
         <label for="password">Initial Password</label>
-        <br>
 
         <input
             type="password"
@@ -52,18 +46,14 @@
         >
 
         @error('password')
-            <p style="color: red;">{{ $message }}</p>
+            <p class="error-text">{{ $message }}</p>
         @enderror
     </div>
 
-    <br>
-
-    <div>
+    <div class="form-group">
         <label for="password_confirmation">
             Confirm Password
         </label>
-
-        <br>
 
         <input
             type="password"
@@ -75,13 +65,10 @@
         >
     </div>
 
-    <br>
-
 @endif
 
-<div>
-    <label for="role">Employee Role</label>
-    <br>
+<div class="form-group">
+    <label for="role">User Role</label>
 
     <select name="role" id="role" required>
 
@@ -108,13 +95,11 @@
     </select>
 
     @error('role')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
-<div>
+<div class="form-group">
     <label for="is_active">Account Status</label>
 
     <select name="is_active" id="is_active">
@@ -136,8 +121,6 @@
     </select>
 
     @error('is_active')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
-
-<br>

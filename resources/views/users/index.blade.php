@@ -9,20 +9,19 @@
     @can('create users')
         @can('manage roles')
 
-            <a href="{{ route('users.create') }}">
-                Add Employee
+            <a href="{{ route('users.create') }}" class="button">
+                Add User
             </a>
 
         @endcan
     @endcan
 
-    <br><br>
-
+    <div class="table-wrap">
     <table>
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Employee Name</th>
+                <th>Name</th>
                 <th>Email</th>
                 <th>Role</th>
                 <th>Account Status</th>
@@ -51,13 +50,13 @@
                     <td>
                         @if ($user->is_active)
 
-                            <span style="color: green;">
+                            <span class="text-success">
                                 Active
                             </span>
 
                         @else
 
-                            <span style="color: red;">
+                            <span class="text-danger">
                                 Inactive
                             </span>
 
@@ -67,13 +66,13 @@
                     <td>
                         @if ($user->two_factor_confirmed_at)
 
-                            <span style="color: green;">
+                            <span class="text-success">
                                 Enabled
                             </span>
 
                         @else
 
-                            <span style="color: orange;">
+                            <span class="text-warning">
                                 Pending
                             </span>
 
@@ -84,7 +83,7 @@
                         {{ $user->created_at?->format('d M Y') }}
                     </td>
 
-                    <td>
+                    <td class="actions">
 
                         @if (auth()->id() === $user->id)
 
@@ -112,7 +111,7 @@
 
                 <tr>
                     <td colspan="8">
-                        No employees available.
+                        No users available.
                     </td>
                 </tr>
 
@@ -120,5 +119,6 @@
 
         </tbody>
     </table>
+    </div>
 
 @endsection

@@ -9,13 +9,12 @@
     <p>View and manage all available categories.</p>
 
     @can('create categories')
-    <a href="{{ route('categories.create') }}">
+    <a href="{{ route('categories.create') }}" class="button">
         Add Category
     </a>
     @endcan
 
-    <br><br>
-
+    <div class="table-wrap">
     <table>
         <thead>
             <tr>
@@ -38,17 +37,17 @@
 
                     <td>
                         @if ($category->is_active)
-                            <span style="color: green;">
+                            <span class="text-success">
                                 Active
                             </span>
                         @else
-                            <span style="color: red;">
+                            <span class="text-danger">
                                 Inactive
                             </span>
                         @endif
                     </td>
 
-                    <td>
+                    <td class="actions">
                         {{--@can is used to check user eligibility--}}
                         @can('view categories')
                         <a href="{{ route('categories.show', $category) }}">
@@ -56,25 +55,23 @@
                         </a>
                         @endcan
 
-                        |
                         @can('edit categories')
                         <a href="{{ route('categories.edit', $category) }}">
                             Edit
                         </a>
                         @endcan
 
-                        |
                         @can('delete categories')
                         <form
                             action="{{ route('categories.destroy', $category) }}"
                             method="POST"
-                            style="display: inline;"
+                            class="inline-form"
                             onsubmit="return confirm('Delete this category?');"
                         >
                             @csrf
                             @method('DELETE')
 
-                            <button type="submit">
+                            <button type="submit" class="button-danger">
                                 Delete
                             </button>
                         </form>
@@ -92,5 +89,6 @@
             @endforelse
         </tbody>
     </table>
+    </div>
 
 @endsection

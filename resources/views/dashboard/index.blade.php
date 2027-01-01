@@ -12,64 +12,47 @@
 
     <h3>Inventory Overview</h3>
 
-    <table border="1" cellpadding="12" cellspacing="0">
+    {{-- Summary boxes: one card per total --}}
+    <div class="cards">
+        <div class="card">
+            <p>Categories</p>
+            <strong>{{ $totalCategories }}</strong>
+        </div>
 
-        <thead>
-            <tr>
-                <th>Metric</th>
-                <th>Total</th>
-            </tr>
-        </thead>
+        <div class="card">
+            <p>Subcategories</p>
+            <strong>{{ $totalSubcategories }}</strong>
+        </div>
 
-        <tbody>
+        <div class="card">
+            <p>Products</p>
+            <strong>{{ $totalProducts }}</strong>
+        </div>
 
-            <tr>
-                <td>Categories</td>
-                <td>{{ $totalCategories }}</td>
-            </tr>
+        <div class="card">
+            <p>Available Units</p>
+            <strong>{{ number_format($totalQuantity) }}</strong>
+        </div>
 
-            <tr>
-                <td>Subcategories</td>
-                <td>{{ $totalSubcategories }}</td>
-            </tr>
+        <div class="card">
+            <p>Out of Stock</p>
+            <strong class="text-danger">{{ $outOfStockCount }}</strong>
+        </div>
 
-            <tr>
-                <td>Products</td>
-                <td>{{ $totalProducts }}</td>
-            </tr>
-
-            <tr>
-                <td>Available Units</td>
-                <td>{{ number_format($totalQuantity) }}</td>
-            </tr>
-
-            <tr>
-                <td>Out of Stock</td>
-                <td style="color: red;">
-                    {{ $outOfStockCount }}
-                </td>
-            </tr>
-
-            @can('view users')
-
-                <tr>
-                    <td>Users</td>
-                    <td>{{ $totalUsers }}</td>
-                </tr>
-
-            @endcan
-
-        </tbody>
-
-    </table>
-
-    <br>
+        @can('view users')
+        <div class="card">
+            <p>Users</p>
+            <strong>{{ $totalUsers }}</strong>
+        </div>
+        @endcan
+    </div>
 
     @can('view products')
 
         <h3>Recently Added Products</h3>
 
-        <table border="1" cellpadding="10" cellspacing="0">
+        <div class="table-wrap">
+        <table>
 
             <thead>
                 <tr>
@@ -120,12 +103,12 @@
             </tbody>
 
         </table>
-
-        <br>
+        </div>
 
         <h3>Out-of-Stock Products</h3>
 
-        <table border="1" cellpadding="10" cellspacing="0">
+        <div class="table-wrap">
+        <table>
 
             <thead>
                 <tr>
@@ -148,7 +131,7 @@
 
                         <td>{{ $product->quantity }}</td>
 
-                        <td style="color: red;">
+                        <td class="text-danger">
                             Out of Stock
                         </td>
 
@@ -157,7 +140,7 @@
                 @empty
 
                     <tr>
-                        <td colspan="4" style="color: green;">
+                        <td colspan="4" class="text-success">
                             No out-of-stock products.
                         </td>
                     </tr>
@@ -167,6 +150,7 @@
             </tbody>
 
         </table>
+        </div>
 
     @endcan
 

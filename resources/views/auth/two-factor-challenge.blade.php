@@ -14,9 +14,8 @@
 
         @csrf
 
-        <div>
+        <div class="form-group">
             <label for="code">Authentication Code</label>
-            <br>
 
             <input
                 type="text"
@@ -30,8 +29,6 @@
                 autofocus
             >
         </div>
-
-        <br>
 
         <button type="submit">
             Verify Code
@@ -52,9 +49,8 @@
 
         @csrf
 
-        <div>
+        <div class="form-group">
             <label for="recovery_code">Recovery Code</label>
-            <br>
 
             <input
                 type="text"
@@ -64,8 +60,6 @@
                 required
             >
         </div>
-
-        <br>
 
         <button type="submit">
             Verify Recovery Code

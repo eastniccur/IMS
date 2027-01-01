@@ -5,7 +5,7 @@ namespace App\Console\Commands;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
-
+use Spatie\Permission\Models\Role;
 
 class CreateInitialUser extends Command
 {
@@ -28,9 +28,18 @@ class CreateInitialUser extends Command
      */
     public function handle(): int
     {
+        // The Administrator role is created by the seeder.
+        // Stop here if it is missing, so no user is saved without a role.
+        if (!Role::where('name', 'Administrator')->exists()) {
+            $this->error('Roles not found. Run "php artisan db:seed" first.');
+
+            return self::FAILURE;
+        }
+
         $name = $this->ask('Enter your full name');
 
-        $email = $this->ask('Enter your email address');
+        // Saved in lowercase because the login form also uses lowercase
+        $email = strtolower((string) $this->ask('Enter your email address'));
 
         $password = $this->secret('Enter your password');
 
@@ -67,4 +76,3 @@ class CreateInitialUser extends Command
         return self::SUCCESS;
     }
 }
-

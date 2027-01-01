@@ -6,6 +6,7 @@
 
     <h2>Category Details</h2>
 
+    <div class="table-wrap">
     <table>
         <tbody>
 
@@ -45,17 +46,15 @@
 
         </tbody>
     </table>
+    </div>
 
-    <br>
     @can('edit categories')
-    <a href="{{ route('categories.edit', $category) }}">
+    <a href="{{ route('categories.edit', $category) }}" class="button">
         Edit Category
     </a>
     @endcan
 
-    |
-
-    <a href="{{ route('categories.index') }}">
+    <a href="{{ route('categories.index') }}" class="button button-secondary">
         Back to Categories
     </a>
 

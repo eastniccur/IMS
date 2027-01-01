@@ -6,6 +6,7 @@
 
     <h2>Subcategory Details</h2>
 
+    <div class="table-wrap">
     <table>
         <tbody>
 
@@ -50,17 +51,15 @@
 
         </tbody>
     </table>
+    </div>
 
-    <br>
     @can('edit subcategories')
-    <a href="{{ route('subcategories.edit', $subcategory) }}">
+    <a href="{{ route('subcategories.edit', $subcategory) }}" class="button">
         Edit Subcategory
     </a>
     @endcan
 
-    |
-
-    <a href="{{ route('subcategories.index') }}">
+    <a href="{{ route('subcategories.index') }}" class="button button-secondary">
         Back to Subcategories
     </a>
 

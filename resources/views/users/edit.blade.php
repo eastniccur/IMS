@@ -1,18 +1,19 @@
 @extends('layouts.app')
 
-@section('title', 'Edit Employee')
+@section('title', 'Edit User')
 
 @section('content')
 
-    <h2>Edit Employee</h2>
+    <h2>Edit User</h2>
 
     <p>
-        Update employee information and access privileges.
+        Update user information and access privileges.
     </p>
 
     <form
         action="{{ route('users.update', $user) }}"
         method="POST"
+        class="form"
     >
 
         @csrf
@@ -21,10 +22,10 @@
         @include('users.form')
 
         <button type="submit">
-            Update Employee
+            Update User
         </button>
 
-        <a href="{{ route('users.index') }}">
+        <a href="{{ route('users.index') }}" class="button button-secondary">
             Cancel
         </a>
 

@@ -11,7 +11,7 @@
     </p>
 
     @if (session('warning'))
-        <p style="color: orange;">
+        <p class="alert alert-warning">
             {{ session('warning') }}
         </p>
     @endif
@@ -58,20 +58,16 @@
             {!! $user->twoFactorQrCodeSvg() !!}
         </div>
 
-        <br>
-
         <form
             action="{{ route('two-factor.confirm') }}"
             method="POST"
         >
             @csrf
 
-            <div>
+            <div class="form-group">
                 <label for="code">
                     Six-digit verification code
                 </label>
-
-                <br>
 
                 <input
                     type="text"
@@ -86,13 +82,11 @@
                 >
 
                 @error('code', 'confirmTwoFactorAuthentication')
-                    <p style="color: red;">
+                    <p class="error-text">
                         {{ $message }}
                     </p>
                 @enderror
             </div>
-
-            <br>
 
             <button type="submit">
                 Confirm Authentication
@@ -103,7 +97,7 @@
     {{-- Stage 3: Enrollment completed --}}
     @else
 
-        <h3 style="color: green;">
+        <h3 class="text-success">
             Two-Factor Authentication Enabled
         </h3>
 
@@ -128,9 +122,7 @@
             </ul>
         </details>
 
-        <br>
-
-        <a href="{{ route('dashboard.index') }}">
+        <a href="{{ route('dashboard.index') }}" class="button">
             Continue to Dashboard
         </a>
 
@@ -142,7 +134,7 @@
 
         @csrf
 
-        <button type="submit">
+        <button type="submit" class="button-secondary">
             Logout
         </button>
 

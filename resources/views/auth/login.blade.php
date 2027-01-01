@@ -12,9 +12,8 @@
 
         @csrf
 
-        <div>
+        <div class="form-group">
             <label for="email">Email Address</label>
-            <br>
 
             <input
                 type="email"
@@ -28,11 +27,8 @@
             >
         </div>
 
-        <br>
-
-        <div>
+        <div class="form-group">
             <label for="password">Password</label>
-            <br>
 
             <input
                 type="password"
@@ -43,8 +39,6 @@
                 required
             >
         </div>
-
-        <br>
 
         <button type="submit">
             Sign In

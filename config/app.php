@@ -13,7 +13,19 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => env('APP_NAME', 'Inventory Management System'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Currency
+    |--------------------------------------------------------------------------
+    |
+    | The currency label shown next to product prices. Change APP_CURRENCY
+    | in the .env file to use another one, for example "USD".
+    |
+    */
+
+    'currency' => env('APP_CURRENCY', 'KSh'),
 
     /*
     |--------------------------------------------------------------------------

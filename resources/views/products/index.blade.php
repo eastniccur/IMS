@@ -6,13 +6,12 @@
 
     <h2>Product Management</h2>
     @can('create products')
-    <a href="{{ route('products.create') }}">
+    <a href="{{ route('products.create') }}" class="button">
         Add Product
     </a>
     @endcan
 
-    <br><br>
-
+    <div class="table-wrap">
     <table>
         <thead>
             <tr>
@@ -49,11 +48,11 @@
                     </td>
 
                     <td>
-                        KSh {{ number_format($product->buying_price, 2) }}
+                        {{ config('app.currency') }} {{ number_format($product->buying_price, 2) }}
                     </td>
 
                     <td>
-                        KSh {{ number_format($product->selling_price, 2) }}
+                        {{ config('app.currency') }} {{ number_format($product->selling_price, 2) }}
                     </td>
 
                     <td>
@@ -62,11 +61,11 @@
 
                     <td>
                         @if ($product->quantity > 0)
-                            <strong style="color: green;">
+                            <strong class="text-success">
                                 In Stock
                             </strong>
                         @else
-                            <strong style="color: red;">
+                            <strong class="text-danger">
                                 Out of Stock
                             </strong>
                         @endif
@@ -74,38 +73,36 @@
                     
                     <td>
                         @if ($product->is_active)
-                            <span style="color: green;">Active</span>
+                            <span class="text-success">Active</span>
                         @else
-                            <span style="color: red;">Inactive</span>
+                            <span class="text-danger">Inactive</span>
                         @endif
                     </td>
 
-                    <td>
+                    <td class="actions">
                         @can('view products')
                         <a href="{{ route('products.show', $product) }}">
                             View
                         </a>
                         @endcan
 
-                        |
                         @can('edit products')
                         <a href="{{ route('products.edit', $product) }}">
                             Edit
                         </a>
                         @endcan
-                        |
 
                         @can('delete products')
                         <form
                             action="{{ route('products.destroy', $product) }}"
                             method="POST"
-                            style="display: inline;"
+                            class="inline-form"
                             onsubmit="return confirm('Delete this product?');"
                         >
                             @csrf
                             @method('DELETE')
 
-                            <button type="submit">
+                            <button type="submit" class="button-danger">
                                 Delete
                             </button>
                         </form>
@@ -116,12 +113,13 @@
 
             @empty
                 <tr>
-                    <td colspan="9">
+                    <td colspan="11">
                         No products available.
                     </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+    </div>
 
 @endsection

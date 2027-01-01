@@ -14,9 +14,8 @@
 
         @csrf
 
-        <div>
+        <div class="form-group">
             <label for="password">Password</label>
-            <br>
 
             <input
                 type="password"
@@ -27,8 +26,6 @@
                 autofocus
             >
         </div>
-
-        <br>
 
         <button type="submit">
             Confirm Password

@@ -1,5 +1,5 @@
-<!-- Authentication Interface -->
- <!DOCTYPE html>
+{{-- Layout for login, 2FA and password confirmation pages --}}
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -9,29 +9,24 @@
           content="width=device-width, initial-scale=1.0">
 
     <title>
-        @yield('title', 'Authentication') - IMS
+        @yield('title', 'Authentication') - {{ config('app.name') }}
     </title>
+
+    {{-- Main stylesheet: public/css/style.css --}}
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body>
 
-    <header>
-        <h1>Inventory Management System</h1>
+    <header class="header">
+        <h1>{{ config('app.name') }}</h1>
         <p>Account Authentication</p>
     </header>
 
-    <hr>
-
-    <main>
-
-        @if (session('status'))
-            <p style="color: green;">
-                {{ session('status') }}
-            </p>
-        @endif
+    <main class="container container-small">
 
         @if ($errors->any())
-            <div style="color: red;" role="alert">
+            <div class="alert alert-error" role="alert">
                 <ul>
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -44,12 +39,10 @@
 
     </main>
 
-    <hr>
-
-    <footer>
+    <footer class="footer">
         <p>
             &copy; {{ date('Y') }}
-            Inventory Management System
+            {{ config('app.name') }}
         </p>
     </footer>
 

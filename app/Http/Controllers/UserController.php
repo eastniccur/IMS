@@ -10,7 +10,7 @@ use Spatie\Permission\Models\Role;
 
 class UserController extends Controller
 {
-    // Display employees
+    // Display users
     public function index()
     {
         $users = User::with('roles')
@@ -31,9 +31,15 @@ class UserController extends Controller
         return view('users.create', compact('roles'));
     }
 
-    // Store new employee
+    // Store new user
     public function store(Request $request)
     {
+        // Lowercase the email first, so the unique check below
+        // also catches the same email typed with capital letters
+        $request->merge([
+            'email' => strtolower((string) $request->input('email')),
+        ]);
+
         $validated = $request->validate([
 
             'name' => 'required|string|max:255',
@@ -57,7 +63,7 @@ class UserController extends Controller
 
             $user->name = $validated['name'];
 
-            $user->email = strtolower($validated['email']);
+            $user->email = $validated['email'];
 
             $user->password = $validated['password'];
 
@@ -90,10 +96,16 @@ class UserController extends Controller
         );
     }
 
-    // Update employee details
+    // Update user details
     public function update(Request $request, User $user)
     {
         abort_if(auth()->id() === $user->id, 403);
+
+        // Lowercase the email first, so the unique check below
+        // also catches the same email typed with capital letters
+        $request->merge([
+            'email' => strtolower((string) $request->input('email')),
+        ]);
 
         $validated = $request->validate([
 
@@ -119,7 +131,7 @@ class UserController extends Controller
 
             $user->name = $validated['name'];
 
-            $user->email = strtolower($validated['email']);
+            $user->email = $validated['email'];
 
             if ($user->isDirty('email')) {
                 $user->email_verified_at = null;

@@ -1,6 +1,6 @@
-<div>
+{{-- Shared fields, used by both the create and edit pages. --}}
+<div class="form-group">
     <label for="subcategory_id">Subcategory</label>
-    <br>
 
     <select name="subcategory_id" id="subcategory_id" required>
 
@@ -25,15 +25,12 @@
     </select>
 
     @error('subcategory_id')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
-<div>
+<div class="form-group">
     <label for="name">Product Name</label>
-    <br>
 
     <input
         type="text"
@@ -45,15 +42,12 @@
     >
 
     @error('name')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
-<div>
+<div class="form-group">
     <label for="sku">SKU</label>
-    <br>
 
     <input
         type="text"
@@ -65,15 +59,12 @@
     >
 
     @error('sku')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
-<div>
+<div class="form-group">
     <label for="description">Description</label>
-    <br>
 
     <textarea
         name="description"
@@ -83,15 +74,12 @@
     >{{ old('description', $product->description ?? '') }}</textarea>
 
     @error('description')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
-<div>
-    <label for="buying_price">Buying Price (KSh)</label>
-    <br>
+<div class="form-group">
+    <label for="buying_price">Buying Price ({{ config('app.currency') }})</label>
 
     <input
         type="number"
@@ -104,15 +92,12 @@
     >
 
     @error('buying_price')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
-<div>
-    <label for="selling_price">Selling Price (KSh)</label>
-    <br>
+<div class="form-group">
+    <label for="selling_price">Selling Price ({{ config('app.currency') }})</label>
 
     <input
         type="number"
@@ -125,19 +110,15 @@
     >
 
     @error('selling_price')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
 
-<br>
-
-<div>
+<div class="form-group">
 
     <label for="quantity">
         Product Quantity
     </label>
-
-    <br>
 
     <input
         type="number"
@@ -151,7 +132,7 @@
 
     @error('quantity')
 
-        <p style="color: red;">
+        <p class="error-text">
             {{ $message }}
         </p>
 
@@ -159,9 +140,7 @@
 
 </div>
 
-<br>
-
-<div>
+<div class="form-group">
     <label for="is_active">Status</label>
 
     <select name="is_active" id="is_active">
@@ -183,8 +162,6 @@
     </select>
 
     @error('is_active')
-        <p style="color: red;">{{ $message }}</p>
+        <p class="error-text">{{ $message }}</p>
     @enderror
 </div>
-
-<br>

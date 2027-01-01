@@ -9,6 +9,7 @@
     <form
         action="{{ route('products.update', $product) }}"
         method="POST"
+        class="form"
     >
 
         @csrf
@@ -20,7 +21,7 @@
             Update Product
         </button>
 
-        <a href="{{ route('products.index') }}">
+        <a href="{{ route('products.index') }}" class="button button-secondary">
             Cancel
         </a>
 

@@ -6,6 +6,7 @@
 
     <h2>Product Details</h2>
 
+    <div class="table-wrap">
     <table>
         <tbody>
 
@@ -41,31 +42,31 @@
 
             <tr>
                 <th>Buying Price</th>
-                <td>KSh {{ number_format($product->buying_price, 2) }}</td>
+                <td>{{ config('app.currency') }} {{ number_format($product->buying_price, 2) }}</td>
             </tr>
 
             <tr>
                 <th>Selling Price</th>
-                <td>KSh {{ number_format($product->selling_price, 2) }}</td>
+                <td>{{ config('app.currency') }} {{ number_format($product->selling_price, 2) }}</td>
             </tr>
 
-            <p>
-                <strong>Available Quantity</strong>
-                {{ $product->quantity }}
-            </p>
-            <p>
-                <strong>Stock Status</strong>
-                @if ($product->quantity > 0)
-                    <span style="color: green;">
-                        In Stock
-                    </span>
-                @else
-                    <span style="color: red;">
-                        Out of Stock
-                    </span>
-                @endif
-            </p>
-            
+            {{-- Stock details as normal table rows --}}
+            <tr>
+                <th>Available Quantity</th>
+                <td>{{ $product->quantity }}</td>
+            </tr>
+
+            <tr>
+                <th>Stock Status</th>
+                <td>
+                    @if ($product->quantity > 0)
+                        <span class="text-success">In Stock</span>
+                    @else
+                        <span class="text-danger">Out of Stock</span>
+                    @endif
+                </td>
+            </tr>
+
             <tr>
                 <th>Status</th>
                 <td>
@@ -80,17 +81,15 @@
 
         </tbody>
     </table>
+    </div>
 
-    <br>
     @can('edit products')
-    <a href="{{ route('products.edit', $product) }}">
+    <a href="{{ route('products.edit', $product) }}" class="button">
         Edit Product
     </a>
     @endcan
 
-    |
-
-    <a href="{{ route('products.index') }}">
+    <a href="{{ route('products.index') }}" class="button button-secondary">
         Back to Products
     </a>
 
